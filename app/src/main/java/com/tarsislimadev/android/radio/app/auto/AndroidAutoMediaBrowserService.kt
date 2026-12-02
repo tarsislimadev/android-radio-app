@@ -1,12 +1,10 @@
 package com.tarsislimadev.android.radio.app.auto
 
 import android.content.ComponentName
-import android.content.Context
 import android.os.Bundle
-import androidx.core.os.await
-import androidx.media.MediaBrowserCompat
 import androidx.media.MediaBrowserServiceCompat
-import androidx.media.session.MediaSessionCompat
+import android.support.v4.media.MediaBrowserCompat
+import android.support.v4.media.MediaBrowserCompat.MediaItem
 import androidx.media3.common.MediaItem as Media3MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaController
@@ -22,12 +20,15 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 
 class AndroidAutoMediaBrowserService : MediaBrowserServiceCompat() {
 
     companion object {
+        const val SERVICE_ACTION =
+            "com.tarsislimadev.android.radio.app.auto.ANDROID_AUTO_MEDIA_BROWSER"
+
         private const val ROOT_ID = "root"
         private const val STATIONS_ID = "stations"
         private const val FAVORITES_ID = "favorites"
@@ -100,12 +101,12 @@ class AndroidAutoMediaBrowserService : MediaBrowserServiceCompat() {
 
     override fun onLoadChildren(
         parentId: String,
-        result: MediaBrowserServiceCompat.Result<List<MediaItem>>,
+        result: MediaBrowserServiceCompat.Result<MutableList<MediaItem>>,
         options: Bundle?
     ) {
         scope.launch {
             val items = buildChildren(parentId)
-            result.sendResult(items)
+            result.sendResult(items.toMutableList())
         }
     }
 
@@ -142,8 +143,6 @@ class AndroidAutoMediaBrowserService : MediaBrowserServiceCompat() {
             ctrl.play()
         }
     }
-
-    override fun onGetSessionToken(): androidx.media.MediaSessionCompat.Token? = null
 
     override fun onDestroy() {
         controllerFuture = null
@@ -223,9 +222,4 @@ class AndroidAutoMediaBrowserService : MediaBrowserServiceCompat() {
 
     fun currentMediaMetadata(): MediaMetadata? =
         lastStation?.let { buildMediaMetadata(it) }
-
-    companion object {
-        const val SERVICE_ACTION =
-            "com.tarsislimadev.android.radio.app.auto.ANDROID_AUTO_MEDIA_BROWSER"
-    }
 }
