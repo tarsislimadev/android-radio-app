@@ -1,0 +1,62 @@
+[
+  {
+    "id": "fm-98-5",
+    "name": "KISS FM",
+    "callSign": "KISS-FM",
+    "frequency": 98.5,
+    "band": "FM",
+    "genre": "Pop",
+    "location": "Los Angeles",
+    "country": "US"
+  },
+  {
+    "id": "fm-101-1",
+    "name": "101.1 The Beat",
+    "callSign": "KBBT",
+    "frequency": 101.1,
+    "band": "FM",
+    "genre": "Hip Hop",
+    "location": "San Antonio",
+    "country": "US"
+  },
+  {
+    "id": "fm-92-3",
+    "name": "92.3 Now",
+    "callSign": "WNOW-FM",
+    "frequency": 92.3,
+    "band": "FM",
+    "genre": "Pop",
+    "location": "New York",
+    "country": "US"
+  },
+  {
+    "id": "am-1010",
+    "name": "AM 1010",
+    "callSign": "KDKA",
+    "frequency": 1010.0,
+    "band": "AM",
+    "genre": "News",
+    "location": "Pittsburgh",
+    "country": "US"
+  },
+  {
+    "id": "am-770",
+    "name": "770 WABC",
+    "callSign": "WABC",
+    "frequency": 770.0,
+    "band": "AM",
+    "genre": "Talk",
+    "location": "New York",
+    "country": "US"
+  },
+  {
+    "id": "am-880",
+    "name": "880 AM",
+    "callSign": "WCBS",
+    "frequency": 880.0,
+    "band": "AM",
+    "genre": "News",
+    "location": "New York",
+    "country": "US"
+  }
+]

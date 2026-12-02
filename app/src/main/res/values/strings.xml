@@ -1,3 +1,63 @@
 <resources>
+    <!-- App name and basic UI strings -->
     <string name="app_name">Android Radio</string>
+    <string name="app_short_name">Radio</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Station -->
+    <string name="station_frequency">Frequency</string>
+    <string name="station_band">Band</string>
+    <string name="station_fm">FM</string>
+    <string name="station_am">AM</string>
+    <string name="station_call_sign">Call Sign</string>
+    <string name="station_genre">Genre</string>
+    <string name="station_location">Location</string>
+
+    <!-- Playback -->
+    <string name="playback_play">Play</string>
+    <string name="playback_pause">Pause</string>
+    <string name="playback_stop">Stop</string>
+    <string name="playback_next">Next</string>
+    <string name="playback_previous">Previous</string>
+    <string name="playback_tuning">Tuning</string>
+
+    <!-- Search -->
+    <string name="search_hint">Search stations</string>
+    <string name="search_no_results">No results found</string>
+    <string name="search_empty_state">Start typing to search for stations</string>
+
+    <!-- Favorites -->
+    <string name="favorites_add">Add to favorites</string>
+    <string name="favorites_remove">Remove from favorites</string>
+    <string name="favorites_empty_state">No favorite stations yet</string>
+
+    <!-- FM Receiver -->
+    <string name="fm_unsupported">FM radio not supported on this device</string>
+    <string name="fm_scanning">Scanning for stations...</string>
+    <string name="fm_signal_strength">Signal strength</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_fm_radio">FM Radio</string>
+    <string name="settings_audio">Audio</string>
+    <string name="settings_notifications">Notifications</string>
+
+    <!-- Android Auto -->
+    <string name="android_auto_app_name">Android Radio</string>
+
+    <!-- Accessibility labels -->
+    <string name="a11y_play_button">Play button</string>
+    <string name="a11y_pause_button">Pause button</string>
+    <string name="a11y_stop_button">Stop button</string>
+    <string name="a11y_next_button">Next station button</string>
+    <string name="a11y_previous_button">Previous station button</string>
+    <string name="a11y_tuning_button">Tuning button</string>
+    <string name="a11y_favorite_button">Favorite button</string>
+    <string name="a11y_search_field">Search stations</string>
+    <string name="a11y_station_list">Station list</string>
+    <string name="a11y_signal_strength">Signal strength</string>
 </resources>
