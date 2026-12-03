@@ -105,6 +105,13 @@ class AndroidAutoMediaBrowserService : MediaBrowserServiceCompat() {
         result: MediaBrowserServiceCompat.Result<MutableList<MediaItem>>,
         options: Bundle
     ) {
+        onLoadChildren(parentId, result)
+    }
+
+    override fun onLoadChildren(
+        parentId: String,
+        result: MediaBrowserServiceCompat.Result<MutableList<MediaItem>>
+    ) {
         scope.launch {
             val items = buildChildren(parentId)
             result.sendResult(items.toMutableList())
