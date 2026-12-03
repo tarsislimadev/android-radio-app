@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.media.MediaBrowserServiceCompat
 import android.support.v4.media.MediaBrowserCompat
 import android.support.v4.media.MediaBrowserCompat.MediaItem
+import android.support.v4.media.MediaDescriptionCompat
 import androidx.media3.common.MediaItem as Media3MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaController
@@ -102,7 +103,7 @@ class AndroidAutoMediaBrowserService : MediaBrowserServiceCompat() {
     override fun onLoadChildren(
         parentId: String,
         result: MediaBrowserServiceCompat.Result<MutableList<MediaItem>>,
-        options: Bundle?
+        options: Bundle
     ) {
         scope.launch {
             val items = buildChildren(parentId)
@@ -110,7 +111,7 @@ class AndroidAutoMediaBrowserService : MediaBrowserServiceCompat() {
         }
     }
 
-    override fun onPlayFromMediaId(mediaId: String, extras: Bundle?) {
+    fun onPlayFromMediaId(mediaId: String, extras: Bundle?) {
         scope.launch {
             val ctrl = controllerFuture?.await() ?: return@launch
             val station = resolveStation(mediaId) ?: return@launch
@@ -125,7 +126,7 @@ class AndroidAutoMediaBrowserService : MediaBrowserServiceCompat() {
         }
     }
 
-    override fun onPlayFromSearch(query: String, extras: Bundle?) {
+    fun onPlayFromSearch(query: String, extras: Bundle?) {
         if (safeSearch) return
         scope.launch {
             val ctrl = controllerFuture?.await() ?: return@launch
@@ -192,22 +193,20 @@ class AndroidAutoMediaBrowserService : MediaBrowserServiceCompat() {
     }
 
     private fun folder(id: String, title: String): MediaItem {
-        return MediaItem.Builder()
+        val description = MediaDescriptionCompat.Builder()
             .setMediaId(id)
             .setTitle(title)
-            .setPlayable(false)
-            .setBrowsable(true)
             .build()
+        return MediaItem(description, MediaItem.FLAG_BROWSABLE)
     }
 
     private fun stationItem(station: Station): MediaItem {
-        return MediaItem.Builder()
+        val description = MediaDescriptionCompat.Builder()
             .setMediaId(station.id)
             .setTitle(station.name)
             .setSubtitle(station.frequencyDisplay)
-            .setPlayable(true)
-            .setBrowsable(false)
             .build()
+        return MediaItem(description, MediaItem.FLAG_PLAYABLE)
     }
 
     private fun buildMediaMetadata(station: Station): MediaMetadata {
